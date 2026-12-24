@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مُنقّي النص — تنظيف وتنسيق النصوص العربية</title>
+<meta name="description" content="أداة عربية لتنظيف النص: إزالة التطويل، ضغط المسافات، تصحيح المسافات قبل علامات الترقيم، وتحويل الأرقام الهندية إلى لاتينية باختيارك. تعمل بدون إنترنت.">
+<meta name="theme-color" content="#2f3a7d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar">
+  <div class="brand"><span class="dot"></span> مُنقّي النص</div>
+  <span class="tag">بدون إنترنت</span>
+</header>
+
+<main>
+  <h1>نظّف النص العربي ونسّقه بضغطة واحدة</h1>
+  <p class="lead">الصق أي نص عربي: نشيل التطويل، نضغط المسافات الزايدة، نظبط المسافة قبل الفاصلة وعلامة الاستفهام، ونحوّل الأرقام لو عايز. كل ده على جهازك، مفيش حاجة بتتبعت لأي سيرفر.</p>
+
+  <label class="lbl" for="ta">النص</label>
+  <textarea id="ta" placeholder="الصق النص هنا…"></textarea>
+
+  <div class="row">
+    <button id="clean" class="btn primary">نظّف</button>
+    <button id="copy" class="btn">انسخ</button>
+    <button id="clear" class="btn">امسح</button>
+  </div>
+
+  <fieldset class="opts">
+    <legend>خيارات التنظيف</legend>
+    <label class="chk"><input type="checkbox" id="optDigits" checked> حوّل الأرقام الهندية (٠١٢) لاتينية (012)</label>
+    <label class="chk"><input type="checkbox" id="optBlank" checked> اشيل الأسطر الفاضية الزايدة</label>
+    <label class="chk"><input type="checkbox" id="optTatweel" checked> اشيل التطويل (ـــ)</label>
+  </fieldset>
+
+  <p class="count" id="count">الكلمات: ٠ · الحروف: ٠</p>
+  <p class="status" id="status" role="status"></p>
+
+  <section class="ai">
+    <h2>تصحيح إملائي بالذكاء الاصطناعي <span class="opt">اختياري</span></h2>
+    <p class="note">الجزء ده بيستخدم Gemini بمفتاحك إنت، وبيتبعت النص لجوجل. الأساسي فوق شغال من غير نت ومن غير مفتاح.</p>
+    <div class="row">
+      <input id="key" class="key" type="password" placeholder="مفتاح Gemini API (اختياري)" autocomplete="off">
+      <button id="fix" class="btn primary">صحّح بالذكاء</button>
+    </div>
+    <p class="status" id="aiStatus" role="status">الخدمة الذكية مش متاحة دلوقتي — التنظيف الأساسي شغال عادي.</p>
+  </section>
+
+  <footer>
+    <a href="privacy.html">الخصوصية</a> · <span>مفيش إعلانات ومفيش تتبّع ومفيش صلاحيات</span>
+  </footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
