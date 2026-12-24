@@ -52,7 +52,7 @@ footer a{color:var(--link)}
 :root[data-theme="dark"] .status.ok{color:#7fd6a2}
 :root[data-theme="dark"] .status.err{color:#f0907f}
 :root[data-theme="dark"] textarea,:root[data-theme="dark"] .key{background:#141827;color:var(--ink)}
-:root[data-theme="dark"] .bar{border-bottom:1px solid var(--line)}
+:root[data-theme="dark"] .bar{box-shadow:inset 0 -1px 0 var(--line)}
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     color-scheme:dark;
@@ -64,7 +64,7 @@ footer a{color:var(--link)}
   :root:not([data-theme="light"]) .status.ok{color:#7fd6a2}
   :root:not([data-theme="light"]) .status.err{color:#f0907f}
   :root:not([data-theme="light"]) textarea,:root:not([data-theme="light"]) .key{background:#141827;color:var(--ink)}
-  :root:not([data-theme="light"]) .bar{border-bottom:1px solid var(--line)}
+  :root:not([data-theme="light"]) .bar{box-shadow:inset 0 -1px 0 var(--line)}
 }
 @media print{
   :root,:root[data-theme="dark"],:root[data-theme="light"],:root:not([data-theme="light"]){
