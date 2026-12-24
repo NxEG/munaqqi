@@ -36,4 +36,4 @@ legend{font-size:13px;font-weight:600;color:var(--muted);padding:0 6px}
 .key{flex:1 1 200px;min-width:0;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:11px;font:inherit;background:var(--card);color:var(--ink)}
 footer{margin-top:30px;border-top:1px solid var(--line);padding-top:14px;font-size:13px;color:var(--muted)}
 footer a{color:var(--brand)}
-@media(max-width:400px){.ai .row{flex-direction:column;align-items:stretch}.ai .row .key,.ai .row .btn{width:100%}h1{font-size:18px}body{font-size:16px}main{padding:18px 14px 32px}.btn{padding:11px 14px}}
+@media(max-width:400px){.ai .row{flex-direction:column;align-items:stretch}.ai .row .key{flex:0 0 auto;width:100%;height:46px;min-height:46px}.ai .row .btn{flex:0 0 auto;width:100%}h1{font-size:18px}body{font-size:16px}main{padding:18px 14px 32px}.btn{padding:11px 14px}}
