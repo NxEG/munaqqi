@@ -33,6 +33,22 @@
     return s;
   }
 
+
+  // ---- حفظ اختيارات التنظيف ----
+  var OPTS = { optDigits: 'munaqqi.opt.digits', optBlank: 'munaqqi.opt.blank', optTatweel: 'munaqqi.opt.tatweel' };
+  Object.keys(OPTS).forEach(function (id) {
+    var el = document.getElementById(id);
+    try {
+      var v = localStorage.getItem(OPTS[id]);
+      if (v === '0') el.checked = false;
+      if (v === '1') el.checked = true;
+    } catch (e) {}
+    el.addEventListener('change', function () {
+      try { localStorage.setItem(OPTS[id], el.checked ? '1' : '0'); } catch (e) {}
+      refreshCount();
+    });
+  });
+
   function counts(s) {
     var words = s.trim() ? s.trim().split(/\s+/).length : 0;
     return { words: words, chars: s.length };
@@ -97,14 +113,14 @@
     if (!key) { say(aiStatus, 'الخدمة الذكية محتاجة مفتاح Gemini — الأساسي شغال بدونها.', 'err'); return; }
     if (!navigator.onLine) { say(aiStatus, 'مفيش إنترنت — الخدمة الذكية مش متاحة دلوقتي، والتنظيف الأساسي شغال عادي.', 'err'); return; }
     say(aiStatus, 'بينفّذ التصحيح…');
-    var url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=' + encodeURIComponent(key);
+    var url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent';
     var body = {
       contents: [{
         parts: [{ text: 'صحّح الأخطاء الإملائية والنحوية الواضحة في النص العربي التالي، وحافظ على المعنى والتنسيق. رجّع النص المصحّح فقط بدون أي شرح:\n\n' + text }]
       }],
       generationConfig: { temperature: 0.2 }
     };
-    fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+    fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key }, body: JSON.stringify(body) })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (data) {
         var out = data && data.candidates && data.candidates[0] && data.candidates[0].content &&

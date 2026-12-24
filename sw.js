@@ -1,5 +1,5 @@
-var CACHE = 'munaqqi-v1';
-var ASSETS = ['./', './index.html', './style.css', './app.js', './manifest.webmanifest', './icon.svg', './privacy.html'];
+var CACHE = 'munaqqi-v2';
+var ASSETS = ['./', './index.html', './style.css', './app.js', './manifest.webmanifest', './icon.svg', './privacy.html', './readex-pro-arabic-400.woff2', './readex-pro-arabic-700.woff2', './readex-pro-latin-400.woff2', './readex-pro-latin-700.woff2'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(ASSETS); }).then(function () { return self.skipWaiting(); }));
 });
