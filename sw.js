@@ -1,11 +1,11 @@
-var CACHE = 'munaqqi-v4';
+var CACHE = 'munaqqi-v5';
 var ASSETS = ['./', './index.html', './style.css?v=2', './app.js', './manifest.webmanifest', './icon.svg', './privacy.html', './readex-pro-arabic-400.woff2', './readex-pro-arabic-700.woff2', './readex-pro-latin-400.woff2', './readex-pro-latin-700.woff2'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(ASSETS); }).then(function () { return self.skipWaiting(); }));
 });
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (keys) {
-    return Promise.all(keys.filter(function (k) { return k !== CACHE; }).map(function (k) { return caches.delete(k); }));
+    return Promise.all(keys.filter(function (k) { return k.indexOf('munaqqi-') === 0 && k !== CACHE; }).map(function (k) { return caches.delete(k); }));
   }).then(function () { return self.clients.claim(); }));
 });
 self.addEventListener('fetch', function (e) {
