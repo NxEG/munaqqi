@@ -2,7 +2,7 @@
 @font-face{font-family:"Readex Pro";font-style:normal;font-weight:700;font-display:swap;src:url("readex-pro-arabic-700.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200D,U+2010-2011,U+204F,U+2E41}
 @font-face{font-family:"Readex Pro";font-style:normal;font-weight:400;font-display:swap;src:url("readex-pro-latin-400.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Readex Pro";font-style:normal;font-weight:700;font-display:swap;src:url("readex-pro-latin-700.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-:root{--brand:#183f7d;--brand2:#3a4bb0;--brand-ink:var(--brand);--link:var(--brand2);--ink:#161a2e;--muted:#555b7a;--bg:#f6f7fb;--card:#fff;--line:#a8aab0}
+:root{--brand:#183f7d;--brand2:#3a4bb0;--brand-ink:var(--brand);--link:var(--brand2);--ink:#161a2e;--muted:#555b7a;--bg:#f6f7fb;--card:#fff;--line:#88898e}
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
 body{background:var(--bg);color:var(--ink);font-family:"Readex Pro","Segoe UI",Tahoma,system-ui,sans-serif;line-height:1.7;font-size:17px}
@@ -44,7 +44,7 @@ footer a{color:var(--link)}
 /* ================= مُنقّي — الوضع الداكن ================= */
 :root[data-theme="dark"]{
   color-scheme:dark;
-  --bg:#10131f;--card:#181c2b;--line:#5a5e6b;
+  --bg:#10131f;--card:#181c2b;--line:#696c78;
   --ink:#eef1fa;--muted:#b0b7cc;
   --brand-ink:#b8c3f0;--link:#93a4ee;
 }
@@ -56,7 +56,7 @@ footer a{color:var(--link)}
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     color-scheme:dark;
-    --bg:#10131f;--card:#181c2b;--line:#5a5e6b;
+    --bg:#10131f;--card:#181c2b;--line:#696c78;
     --ink:#eef1fa;--muted:#b0b7cc;
     --brand-ink:#b8c3f0;--link:#93a4ee;
   }
@@ -69,7 +69,7 @@ footer a{color:var(--link)}
 @media print{
   :root,:root[data-theme="dark"],:root[data-theme="light"],:root:not([data-theme="light"]){
     color-scheme:light;
-    --bg:#fff;--card:#fff;--line:#5a5e6b;--ink:#161a2e;--muted:#555b7a;
+    --bg:#fff;--card:#fff;--line:#696c78;--ink:#161a2e;--muted:#555b7a;
     --brand-ink:#183f7d;--link:#3a4bb0;
   }
   body{background:#fff;color:var(--ink)}
